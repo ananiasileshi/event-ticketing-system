@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Design tokens. Change a value here and the whole app follows. */
+@theme {
+  --color-navy: #14365c;
+  --color-navy-dark: #0e2742;
+  --color-page: #f5f7f9;
+  --color-surface: #ffffff;
+  --color-line: #d8dee6;
+  --color-ink: #111827;
+  --color-muted: #556070;
+  --color-success: #146c43;
+  --color-danger: #b3261e;
+  --color-warning: #8a5300;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-control: 4px;
+  --radius-panel: 8px;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-in 180ms ease-out both;
+  }
+
+  .menu-enter {
+    animation: menu-in 160ms ease-out both;
+  }
+
+  .dialog-enter[open] {
+    animation: dialog-in 180ms ease-out both;
+  }
+
+  .dialog-enter[open]::backdrop {
+    animation: fade-in 180ms ease-out both;
+  }
+}
+
+[data-sonner-toast] [data-close-button]::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
